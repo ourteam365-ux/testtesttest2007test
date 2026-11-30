@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veridis | Pompe à chaleur et panneaux solaires avec les aides de l'État</title>
+<meta name="description" content="Veridis installe pompes à chaleur, PAC collectives et panneaux solaires chez les particuliers et les professionnels, et monte vos dossiers d'aides (MaPrimeRénov', primes CEE). Étude gratuite et sans engagement.">
+<meta name="theme-color" content="#13223d">
+<!-- DEPLOY STEP: patch og:url and og:image with the live absolute URL -->
+<meta property="og:title" content="Veridis | Pompe à chaleur et solaire avec les aides de l'État">
+<meta property="og:description" content="Testez votre éligibilité en 2 minutes. Étude gratuite et sans engagement.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://venergie.fr/">
+<meta property="og:image" content="https://venergie.fr/assets/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313223d'/%3E%3Cpath d='M12 16h13l9 22 4-9h-6l9-17h11L37 50h-9z' fill='%23f6b40e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f4f6f9;
+  --panel:#ffffff;
+  --ink:#13223d;
+  --ink-2:#0c1830;
+  --text:#1c2840;
+  --text-2:#4a5670;
+  --line:#dde3ec;
+  --line-strong:#8995ab;
+  --accent:#f6b40e;
+  --accent-hover:#ffc531;
+  --accent-muted:rgba(246,180,14,.18);
+  --sky:#e6eef8;
+  --ease:cubic-bezier(.22,.7,.2,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --r:18px;
+  --shadow:0 1px 2px rgba(19,34,61,.06),0 12px 40px -12px rgba(19,34,61,.22);
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:var(--text);font:400 17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;animation:pagein .6s var(--ease) both}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;color:var(--ink);line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4vw,48px);font-weight:800}
+h3{font-size:22px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* environment layer */
+.env{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.env i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.5;animation:drift 70s ease-in-out infinite alternate}
+.env i:nth-child(1){background:#dbe6f5;left:-20vmax;top:30vh;animation-delay:-20s}
+.env i:nth-child(2){background:#fbefd0;right:-25vmax;top:120vh;animation-delay:-45s;opacity:.4}
+@keyframes drift{to{transform:translate(10vmax,-14vmax) scale(1.15)}}
+
+/* buttons */
+.btn{--bg:var(--accent);display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:var(--bg);color:var(--ink-2);font:700 16px/1 Figtree,sans-serif;padding:16px 24px;border-radius:12px;text-decoration:none;transition:background .25s var(--ease-soft),transform .25s var(--ease),box-shadow .25s var(--ease-soft);box-shadow:0 8px 22px -10px rgba(246,180,14,.9)}
+.btn:hover{background:var(--accent-hover);transform:translateY(-2px)}
+.btn svg{transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn.dark{--bg:var(--ink);color:#fff;box-shadow:none}
+.btn.dark:hover{background:#1f3357}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line-strong)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+@media (pointer:coarse){.btn,.opt{min-height:48px}}
+
+/* top bar + nav */
+.topbar{background:var(--ink);color:#d9e1ee;text-align:center;font-size:14px;padding:9px 16px}
+.topbar b{color:var(--accent);font-weight:700}
+nav.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+nav.main.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(19,34,61,.5)}
+nav.main .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{font:800 24px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.logo b span{color:#c98e00}
+.logo small{display:block;font:500 11.5px/1.2 Figtree,sans-serif;color:var(--text-2);letter-spacing:.02em}
+nav.main ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+nav.main ul a{text-decoration:none;font-weight:500;color:var(--text);position:relative}
+nav.main ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav.main ul a:hover::after{transform:scaleX(1)}
+nav.main .btn{padding:13px 18px;font-size:15px}
+@media (max-width:980px){nav.main ul{display:none}nav.main .btn{margin-left:auto}}
+@media (max-width:480px){.logo small{display:none}nav.main .btn{padding:11px 14px;font-size:14px}}
+
+/* hero */
+.hero{position:relative;padding:56px 0 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% center;animation:slowzoom 30s var(--ease-soft) both}
+@keyframes slowzoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,246,249,.97) 0%,rgba(244,246,249,.9) 34%,rgba(244,246,249,.35) 62%,rgba(244,246,249,0) 80%),linear-gradient(0deg,var(--canvas) 0%,rgba(244,246,249,0) 22%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-m{display:none}
+.kicker{display:inline-flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 10px;color:var(--ink)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-muted)}
+.hero h1{font-size:clamp(40px,5.6vw,72px);font-weight:800;margin:22px 0 20px;max-width:13ch}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent-muted) 62%,var(--accent-muted) 92%,transparent 92%)}
+.hero .lede{font-size:19px;color:var(--text-2);max-width:44ch}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:baseline;font-weight:500;color:var(--ink)}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23f6b40e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;transform:translateY(3px)}
+.hero-copy > *{opacity:0;transform:translateY(16px);animation:rise .9s var(--ease) forwards}
+.hero-copy > *:nth-child(2){animation-delay:.08s}.hero-copy > *:nth-child(3){animation-delay:.16s}.hero-copy > *:nth-child(4){animation-delay:.24s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* quiz */
+.quiz{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:28px;border:1px solid var(--line);opacity:0;transform:translateY(24px);animation:rise 1s .2s var(--ease) forwards;position:relative}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--text-2)}
+.bar{height:6px;background:var(--sky);border-radius:9px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ink),#2c4a7c);border-radius:9px;transform-origin:left;transform:scaleX(var(--p,.25));transition:transform .5s var(--ease)}
+.step{display:none}
+.step.on{display:block;animation:stepin .45s var(--ease)}
+@keyframes stepin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.step h2{font-size:26px;margin-bottom:6px}
+.step .help{color:var(--text-2);font-size:15px;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;align-items:center;gap:10px;height:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);font-weight:500;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--ease);line-height:1.25}
+.opt span svg{flex:none;width:24px;height:24px;color:#2c4a7c}
+.opt span:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.opt input:checked + span{border-color:var(--ink);background:#eef3fa;box-shadow:inset 0 0 0 1px var(--ink)}
+.opt input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-weight:500;font-size:15px;color:var(--ink)}
+.field input,.field select{font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:#fff;color:var(--text);transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px var(--accent-muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--text-2);margin:6px 0 4px}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--ink);flex:none}
+.nav-q{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+.back{background:none;border:0;font:500 15px Figtree,sans-serif;color:var(--text-2);cursor:pointer;padding:10px 0}
+.back:hover{color:var(--ink)}
+.back[hidden]{visibility:hidden;display:block}
+.err{color:#b42318;font-size:14px;min-height:20px;margin-top:8px}
+.reassure{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--text-2)}
+.reassure span{display:flex;gap:6px;align-items:center}
+.reassure svg{width:16px;height:16px;color:#2c7a4b}
+.done{text-align:center;padding:20px 4px}
+.done .seal{width:84px;height:84px;margin:0 auto 18px}
+.done .seal circle{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1s var(--ease) forwards}
+.done .seal path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .7s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hp{position:absolute;left:-9999px}
+
+/* marquee */
+.marquee{background:var(--ink);color:#e7ecf4;overflow:hidden;padding:18px 0;border-block:1px solid #22355a}
+.track{display:flex;width:max-content;animation:slide 48s linear infinite}
+.track span{display:flex;align-items:center;gap:26px;padding-right:26px;white-space:nowrap}
+.track span::after{content:"";width:12px;height:12px;background:var(--accent);clip-path:polygon(40% 0,100% 0,60% 45%,85% 45%,25% 100%,42% 55%,15% 55%)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.sec-head .mono{color:#9a6f00;display:block;margin-bottom:14px}
+.sec-head p{color:var(--text-2);max-width:46ch}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* aides: bento */
+.aides-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.aide{grid-column:span 2;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease-soft)}
+.aide:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.aide.big{grid-column:span 3;background:var(--ink);border-color:var(--ink)}
+.aide.big h3,.aide.big p{color:#fff}.aide.big p{color:#c6d0e0}
+.aide.big .tag{background:rgba(246,180,14,.16);color:var(--accent)}
+.aide .tag{align-self:flex-start;background:#eef3fa;color:#2c4a7c;border-radius:999px;padding:6px 11px}
+.aide p{color:var(--text-2)}
+.aide .for{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:var(--ink)}
+.aide.big .for{color:var(--accent)}
+.aide.big::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(246,180,14,.35),transparent 65%);animation:pulse 6s ease-in-out infinite;animation-delay:-2s}
+@keyframes pulse{50%{opacity:.4;transform:scale(1.15)}}
+.note{margin-top:22px;font-size:14px;color:var(--text-2);display:flex;gap:10px;align-items:baseline}
+.note::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;font:700 12px Figtree;color:var(--text-2);transform:translateY(3px)}
+
+/* solutions: alternating rows */
+.sol{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;padding:34px 0}
+.sol + .sol{border-top:1px solid var(--line)}
+.sol:nth-child(even) .sol-img{order:2}
+.sol-img{border-radius:22px;overflow:hidden;aspect-ratio:4/3;position:relative;box-shadow:var(--shadow)}
+.sol-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s var(--ease)}
+.sol.in .sol-img img{transform:scale(1)}
+.sol-img .badge{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);color:var(--ink);border-radius:999px;padding:8px 13px}
+.sol .num{font:800 64px/1 "Bricolage Grotesque",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--line-strong);display:block;margin-bottom:10px}
+.sol h3{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:14px}
+.sol p{color:var(--text-2);margin-bottom:18px;max-width:48ch}
+.sol ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+.sol li{display:flex;gap:10px;align-items:baseline}
+.sol li::before{content:"";flex:none;width:8px;height:8px;background:var(--accent);border-radius:2px;transform:rotate(45deg) translateY(-2px)}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.who span{font-size:13px;padding:5px 10px;border-radius:8px;background:#eef3fa;color:#2c4a7c;font-weight:700}
+
+/* steps */
+.steps-sec{background:var(--ink);color:#d3dbe8;position:relative;overflow:hidden}
+.steps-sec h2,.steps-sec h3{color:#fff}
+.steps-sec .sec-head .mono{color:var(--accent)}
+.steps-sec .sec-head p{color:#b6c2d6}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.steps svg.path{position:absolute;left:0;top:27px;width:100%;height:4px;overflow:visible}
+.steps svg.path line{stroke:var(--accent);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,0))}
+.steps svg.path .base{stroke:#2b416a;stroke-dashoffset:0}
+.st{position:relative}
+.st .dot{width:56px;height:56px;border-radius:50%;background:var(--ink);border:2px solid #2b416a;display:grid;place-items:center;font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;margin-bottom:22px;position:relative;z-index:1;transition:background .5s,border-color .5s,color .5s}
+.st.lit .dot{background:var(--accent);border-color:var(--accent);color:var(--ink-2)}
+.st h3{margin-bottom:10px;font-size:20px}
+.st p{font-size:16px;color:#b6c2d6}
+
+/* pourquoi */
+.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.why-list{display:grid;gap:14px}
+.why-item{display:grid;grid-template-columns:52px 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.why-item .ic{width:52px;height:52px;border-radius:14px;background:#eef3fa;display:grid;place-items:center;color:var(--ink)}
+.why-item .ic svg{width:26px;height:26px}
+.why-item h3{font-size:19px;margin-bottom:4px}
+.why-item p{color:var(--text-2);font-size:16px}
+.quote{background:var(--panel);border-radius:24px;padding:36px;border:1px solid var(--line);position:sticky;top:110px}
+.quote blockquote{margin:0 0 20px;font:600 24px/1.35 "Bricolage Grotesque",sans-serif;color:var(--ink);letter-spacing:-.01em}
+.quote .who-q{color:var(--text-2);font-size:15px}
+.quote .warn{margin-top:26px;padding:18px;border-radius:14px;background:#fff8e6;border:1px solid #f3dc9c;font-size:15px;color:#5b4508}
+.quote .warn b{color:#3f2f00}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:600 19px/1.35 "Bricolage Grotesque",sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line-strong);position:relative;transition:transform .35s var(--ease),background .3s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s var(--ease)}
+details[open] summary i{background:var(--accent);border-color:var(--accent)}
+details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+details .ans{padding:0 0 22px;color:var(--text-2);max-width:62ch}
+
+/* final cta */
+.final{padding:0 0 110px}
+.final-box{background:var(--ink);border-radius:30px;padding:64px;display:grid;grid-template-columns:1.3fr auto;gap:40px;align-items:center;position:relative;overflow:hidden}
+.final-box h2{color:#fff;max-width:18ch}
+.final-box p{color:#b6c2d6;margin-top:14px;max-width:46ch}
+.final-box .bolt{position:absolute;right:-30px;top:-40px;width:280px;opacity:.07}
+.final-box .acts{display:flex;flex-direction:column;gap:12px;position:relative}
+.final-box .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px #4a5f86}
+.final-box .btn.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+
+footer{background:var(--ink-2);color:#9fadc4;padding:60px 0 34px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer .logo{color:#fff}
+footer .logo small{color:#9fadc4}
+footer h4{color:#fff;font:700 15px Figtree;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .legal{border-top:1px solid #1f2f4d;padding-top:24px;font-size:13px;line-height:1.6}
+
+.float-cta{position:fixed;right:20px;bottom:20px;z-index:40;transform:translateY(120px);transition:transform .5s var(--ease)}
+.float-cta.show{transform:none}
+
+/* responsive */
+@media (max-width:980px){
+  .hero .wrap,.sol,.why,.faq,.final-box{grid-template-columns:1fr}
+  .sol:nth-child(even) .sol-img{order:0}
+  .hero{padding-top:36px}
+  .hero-bg{display:none}
+  .hero-m{display:block!important;margin-top:28px;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:75% center;border-radius:20px;box-shadow:var(--shadow)}
+  .hero .wrap{gap:28px}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps svg.path{display:none}
+  .aide,.aide.big{grid-column:span 3}
+  .quote{position:static}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:76px 0}
+  .wrap{width:calc(100% - 32px)}
+  .opts,.row2,.steps{grid-template-columns:1fr}
+  .aide,.aide.big{grid-column:span 6}
+  .quiz{padding:22px 18px}
+  .final-box{padding:40px 24px;border-radius:24px}
+  footer .cols{grid-template-columns:1fr}
+  .float-cta{left:16px;right:16px;bottom:14px}
+  .float-cta .btn{width:100%}
+  .topbar{font-size:13px}
+}
+@media (max-height:560px){.float-cta{display:none}}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .reveal,.hero-copy > *,.quiz{opacity:1!important;transform:none!important}
+  .steps svg.path line{stroke-dashoffset:0}
+  .done .seal circle,.done .seal path{stroke-dashoffset:0}
+  .sol-img img{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="env" aria-hidden="true"><i></i><i></i></div>
+
+<div class="topbar">Pompes à chaleur et panneaux solaires, <b>avec les aides de l'État</b>. Entreprise certifiée RGE QualiPAC et QualiPV.</div>
+
+<nav class="main" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Veridis, accueil">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#13223d"/><path d="M12 16h13l9 22 4-9h-6l9-17h11L37 50h-9z" fill="#f6b40e"/></svg>
+      <span><b>Ver<span>i</span>dis</b><small>Chaleur et solaire, aides comprises</small></span>
+    </a>
+    <ul>
+      <li><a href="#aides">Les aides</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#etapes">Comment ça marche</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a class="btn" href="#eligibilite">Tester mon éligibilité</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"><img src="assets/hero.jpg" alt="" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="kicker mono"><i></i>Pompe à chaleur · Solaire · Aides</span>
+      <h1>Votre chauffage change. <em>L'État participe.</em></h1>
+      <p class="lede">Veridis installe votre pompe à chaleur ou vos panneaux solaires et monte vos dossiers d'aides à votre place. Vous savez en 2 minutes à quoi vous avez droit.</p>
+      <ul class="ticks">
+        <li>Entreprise RGE certifiée QualiPAC et QualiPV</li>
+        <li>Étude gratuite et sans engagement</li>
+        <li>Dossiers MaPrimeRénov' et primes CEE gérés pour vous</li>
+        <li>Maisons, immeubles et bâtiments professionnels</li>
+      </ul>
+      <img class="hero-m" src="assets/hero.jpg" alt="Maison équipée de panneaux solaires et d'une pompe à chaleur" loading="lazy">
+    </div>
+
+    <form class="quiz" id="eligibilite" novalidate aria-labelledby="q-title">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="quiz-head"><span class="mono" id="q-title">Test d'éligibilité</span><span class="mono" id="q-count">Étape 1 sur 4</span></div>
+      <div class="bar" aria-hidden="true"><i id="q-bar"></i></div>
+
+      <fieldset class="step on" data-step="1" style="border:0;padding:0;margin:0">
+        <legend><h2>Vous êtes…</h2></legend>
+        <p class="help">On adapte les aides à votre situation.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="profil" value="Particulier propriétaire"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Particulier propriétaire</span></label>
+          <label class="opt"><input type="radio" name="profil" value="Particulier locataire"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Particulier locataire</span></label>
+          <label class="opt"><input type="radio" name="profil" value="Copropriété ou bailleur"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>Copropriété ou bailleur</span></label>
+          <label class="opt"><input type="radio" name="profil" value="Professionnel"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Professionnel</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="2" style="border:0;padding:0;margin:0">
+        <legend><h2>Quel est votre projet ?</h2></legend>
+        <p class="help">Un seul choix. Pas sûr ? Prenez la dernière option.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="projet" value="Pompe à chaleur air-eau"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="10" cy="12" r="4"/><path d="M10 8v8M6 12h8M17 9h1M17 12h1M17 15h1"/></svg>Pompe à chaleur</span></label>
+          <label class="opt"><input type="radio" name="projet" value="Pompe à chaleur collective"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="9" width="9" height="8" rx="1"/><rect x="13" y="9" width="9" height="8" rx="1"/><circle cx="6.5" cy="13" r="2"/><circle cx="17.5" cy="13" r="2"/></svg>PAC collective</span></label>
+          <label class="opt"><input type="radio" name="projet" value="Panneaux solaires"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l3-10h14l-3 10z"/><path d="M8.5 13h11M11 8l-2 10M16 8l-2 10"/></svg>Panneaux solaires</span></label>
+          <label class="opt"><input type="radio" name="projet" value="PAC + solaire"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>PAC + solaire</span></label>
+          <label class="opt" style="grid-column:1/-1"><input type="radio" name="projet" value="Je ne sais pas encore"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Je ne sais pas encore, conseillez-moi</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="3" style="border:0;padding:0;margin:0">
+        <legend><h2>Votre bâtiment</h2></legend>
+        <p class="help">Les aides dépendent du lieu et du chauffage actuel.</p>
+        <div class="field"><label for="f-type">Type de bâtiment</label>
+          <select id="f-type" name="batiment"><option value="">Choisir…</option><option>Maison</option><option>Appartement</option><option>Immeuble / copropriété</option><option>Local professionnel</option><option>Bâtiment agricole ou industriel</option></select></div>
+        <div class="field"><label for="f-chauf">Chauffage actuel</label>
+          <select id="f-chauf" name="chauffage_actuel"><option value="">Choisir…</option><option>Fioul</option><option>Gaz</option><option>Électrique</option><option>Bois</option><option>Autre / je ne sais pas</option></select></div>
+        <div class="field"><label for="f-cp">Code postal</label>
+          <input id="f-cp" name="code_postal" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Ex : 44000"></div>
+      </fieldset>
+
+      <fieldset class="step" data-step="4" style="border:0;padding:0;margin:0">
+        <legend><h2>Où vous envoyer l'étude ?</h2></legend>
+        <p class="help">Un conseiller Veridis vous rappelle. Pas de démarchage, promis.</p>
+        <div class="row2">
+          <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" placeholder="Votre nom"></div>
+          <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
+        </div>
+        <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+        <label class="consent"><input type="checkbox" name="consentement" value="oui" id="f-ok"><span>J'accepte que Veridis me recontacte au sujet de mon projet. Mes données ne sont ni vendues ni partagées.</span></label>
+      </fieldset>
+
+      <div class="done step" data-step="5" role="status">
+        <svg class="seal" viewBox="0 0 84 84" fill="none" aria-hidden="true"><circle cx="42" cy="42" r="38" stroke="#13223d" stroke-width="4"/><path d="M27 43l10 10 20-21" stroke="#f6b40e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>C'est envoyé.</h2>
+        <p class="help" style="margin-top:8px">Merci. Un conseiller Veridis vous rappelle sous 48 heures ouvrées avec une première estimation de vos aides.</p>
+      </div>
+
+      <p class="err" id="q-err" role="alert"></p>
+      <div class="nav-q" id="q-nav">
+        <button type="button" class="back" id="q-back" hidden>← Retour</button>
+        <button type="button" class="btn dark" id="q-next">Suivant <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="reassure" id="q-reassure">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratuit</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sans engagement</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Réponse sous 48 h</span>
+      </div>
+    </form>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Pompe à chaleur air-eau</span><span>PAC collective</span><span>Panneaux solaires</span><span>MaPrimeRénov'</span><span>Primes CEE</span><span>Certifié RGE</span><span>QualiPAC</span><span>QualiPV</span><span>Étude gratuite</span><span>Sans engagement</span><span>Particuliers et professionnels</span>
+    <span>Pompe à chaleur air-eau</span><span>PAC collective</span><span>Panneaux solaires</span><span>MaPrimeRénov'</span><span>Primes CEE</span><span>Certifié RGE</span><span>QualiPAC</span><span>QualiPV</span><span>Étude gratuite</span><span>Sans engagement</span><span>Particuliers et professionnels</span>
+    <span>Pompe à chaleur air-eau</span><span>PAC collective</span><span>Panneaux solaires</span><span>MaPrimeRénov'</span><span>Primes CEE</span><span>Certifié RGE</span><span>QualiPAC</span><span>QualiPV</span><span>Étude gratuite</span><span>Sans engagement</span><span>Particuliers et professionnels</span>
+    <span>Pompe à chaleur air-eau</span><span>PAC collective</span><span>Panneaux solaires</span><span>MaPrimeRénov'</span><span>Primes CEE</span><span>Certifié RGE</span><span>QualiPAC</span><span>QualiPV</span><span>Étude gratuite</span><span>Sans engagement</span><span>Particuliers et professionnels</span>
+  </div>
+</div>
+
+<section id="aides">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="mono">Les aides à connaître</span><h2>Moins à payer.<br>Rien à remplir.</h2></div>
+      <p>Plusieurs aides se cumulent souvent sur un même projet. On vérifie celles qui vous concernent et on prépare les dossiers avec vous.</p>
+    </div>
+    <div class="aides-grid">
+      <article class="aide big reveal"><span class="tag mono">Aide publique</span><h3>MaPrimeRénov'</h3><p>L'aide de l'État pour remplacer un vieux chauffage par une pompe à chaleur. Son montant dépend de vos revenus et de votre logement.</p><span class="for">Pour les particuliers</span></article>
+      <article class="aide big reveal"><span class="tag mono">Primes énergie</span><h3>Primes CEE et Coup de pouce</h3><p>Des primes versées par les fournisseurs d'énergie quand vous quittez le fioul ou le gaz. Elles existent aussi pour le chauffage collectif et les bâtiments tertiaires.</p><span class="for">Particuliers, copropriétés, pros</span></article>
+      <article class="aide reveal"><span class="tag mono">Collectif</span><h3>MaPrimeRénov' Copropriété</h3><p>Une aide versée au syndicat des copropriétaires pour les travaux sur tout l'immeuble.</p><span class="for">Pour les copropriétés</span></article>
+      <article class="aide reveal"><span class="tag mono">Solaire</span><h3>Prime à l'autoconsommation</h3><p>Une prime pour vos panneaux, et votre surplus d'électricité racheté à un tarif fixé par contrat.</p><span class="for">Particuliers et pros</span></article>
+      <article class="aide reveal"><span class="tag mono">Local</span><h3>Aides locales et TVA réduite</h3><p>Région, département, commune : certaines aides s'ajoutent. Et la TVA baisse sur certains travaux.</p><span class="for">Selon votre adresse</span></article>
+    </div>
+    <p class="note reveal">Nous n'affichons pas de montants : les barèmes changent souvent. Votre étude gratuite calcule ce qui s'applique à vous, d'après les règles officielles en vigueur.</p>
+  </div>
+</section>
+
+<section id="solutions" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="mono">Nos solutions</span><h2>Trois métiers. Une seule équipe.</h2></div>
+      <p>De la maison individuelle à l'entrepôt de 2&nbsp;000&nbsp;m², on étudie, on installe, on suit.</p>
+    </div>
+
+    <div class="sol reveal">
+      <div class="sol-img"><img src="assets/pac-maison.jpg" alt="Pompe à chaleur air-eau installée contre le mur d'une maison" loading="lazy"><span class="badge mono">Particuliers</span></div>
+      <div><span class="num" aria-hidden="true">01</span>
+        <h3>Pompe à chaleur air-eau</h3>
+        <p>Elle remplace votre chaudière fioul ou gaz et chauffe toute la maison, eau chaude comprise. Vous gardez vos radiateurs ou votre plancher chauffant.</p>
+        <ul><li>Une facture de chauffage nettement plus basse</li><li>Dossiers d'aides montés par nos soins</li><li>Mise en service et suivi après installation</li></ul>
+        <a class="btn" href="#eligibilite">Voir mes aides <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="sol reveal">
+      <div class="sol-img"><img src="assets/pac-collective.jpg" alt="Pompes à chaleur collectives sur le toit d'un immeuble" loading="lazy"><span class="badge mono">Copropriétés et bailleurs</span></div>
+      <div><span class="num" aria-hidden="true">02</span>
+        <h3>Pompe à chaleur collective</h3>
+        <p>Pour les immeubles et les copropriétés chauffés par une vieille chaudière commune. On prépare le dossier pour l'assemblée générale et on coordonne le chantier.</p>
+        <ul><li>Étude technique du bâtiment</li><li>Aides collectives recherchées pour vous</li><li>Chantier organisé pour gêner le moins possible</li></ul>
+        <a class="btn" href="#eligibilite">Étudier mon immeuble <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="sol reveal">
+      <div class="sol-img"><img src="assets/solaire-pro.jpg" alt="Toiture d'un bâtiment professionnel couverte de panneaux solaires" loading="lazy"><span class="badge mono">Particuliers et professionnels</span></div>
+      <div><span class="num" aria-hidden="true">03</span>
+        <h3>Panneaux solaires</h3>
+        <p>Produisez votre propre électricité sur le toit de votre maison, de votre local ou de votre bâtiment agricole. Vous consommez ce que vous produisez et vous vendez le surplus.</p>
+        <ul><li>Étude d'ensoleillement et de rentabilité</li><li>Démarches de raccordement prises en charge</li><li>Couplage possible avec une pompe à chaleur</li></ul>
+        <a class="btn" href="#eligibilite">Estimer mon projet solaire <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps-sec" id="etapes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="mono">Comment ça marche</span><h2>Du test au chantier, en 4 étapes</h2></div>
+      <p>Vous avancez à votre rythme. Rien n'est signé avant que tout soit clair.</p>
+    </div>
+    <div class="steps" id="steps">
+      <svg class="path" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><line class="base" x1="0" y1="2" x2="100" y2="2" pathLength="1" vector-effect="non-scaling-stroke"/><line x1="0" y1="2" x2="100" y2="2" pathLength="1" vector-effect="non-scaling-stroke"/></svg>
+      <div class="st"><div class="dot">1</div><h3>Vous faites le test</h3><p>Quatre questions sur votre bâtiment et votre projet. Deux minutes suffisent.</p></div>
+      <div class="st"><div class="dot">2</div><h3>On vous rappelle</h3><p>Un conseiller vous explique les aides possibles et répond à vos questions.</p></div>
+      <div class="st"><div class="dot">3</div><h3>Visite technique gratuite</h3><p>On vient voir votre bâtiment et on vous remet un devis clair, aides déduites.</p></div>
+      <div class="st"><div class="dot">4</div><h3>Installation et dossiers</h3><p>On installe, on met en service et on suit vos dossiers d'aides jusqu'au versement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pourquoi">
+  <div class="wrap why">
+    <div class="quote reveal">
+      <span class="mono" style="color:#9a6f00;display:block;margin-bottom:16px">Notre engagement</span>
+      <blockquote>«&nbsp;Un seul interlocuteur, du premier appel jusqu'au versement de vos&nbsp;aides.&nbsp;»</blockquote>
+      <p class="who-q">L'équipe Veridis</p>
+      <div class="warn"><b>Bon à savoir :</b> personne ne peut vous promettre une installation « à 1 € ». Méfiez-vous du démarchage par téléphone. Chez Veridis, c'est vous qui demandez à être rappelé.</div>
+    </div>
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:28px"><div><span class="mono">Pourquoi Veridis</span><h2>Des travaux faits pour durer</h2></div></div>
+      <div class="why-list">
+        <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div><h3>Certifiés RGE, QualiPAC et QualiPV</h3><p>QualiPAC pour les pompes à chaleur, QualiPV pour les panneaux solaires. Ces qualifications RGE ouvrent droit aux aides de l'État.</p></div></div>
+        <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></div><div><h3>Les dossiers, c'est nous</h3><p>MaPrimeRénov', CEE, raccordement solaire : on remplit, on suit, on relance.</p></div></div>
+        <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></div><div><h3>Un devis lisible</h3><p>Le prix, les aides déduites et ce qui reste à votre charge. Rien de caché.</p></div></div>
+        <div class="why-item reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><div><h3>Suivi après la pose</h3><p>Mise en service, réglages et entretien. On reste joignables.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap faq">
+    <div class="sec-head reveal" style="display:block"><span class="mono">Vos questions</span><h2>Ce qu'on nous demande le plus</h2><p style="margin-top:16px">Une autre question ? Faites le test, un conseiller vous rappelle.</p></div>
+    <div class="reveal">
+      <details><summary>Une pompe à chaleur chauffe-t-elle vraiment quand il gèle ?<i aria-hidden="true"></i></summary><p class="ans">Oui. Une pompe à chaleur air-eau bien dimensionnée continue de chauffer par grand froid. C'est pour ça qu'on calcule la puissance d'après votre maison et votre région pendant la visite technique.</p></details>
+      <details><summary>Est-ce que ça fait du bruit ?<i aria-hidden="true"></i></summary><p class="ans">Les appareils récents sont discrets. On choisit l'emplacement du groupe extérieur avec vous, loin des chambres et des voisins.</p></details>
+      <details><summary>Dois-je avancer tout l'argent ?<i aria-hidden="true"></i></summary><p class="ans">Pas forcément. Selon les aides, une partie peut être déduite directement de la facture. Le devis indique clairement ce que vous payez et quand.</p></details>
+      <details><summary>Je suis locataire, j'ai droit à quelque chose ?<i aria-hidden="true"></i></summary><p class="ans">Les travaux de chauffage se décident avec le propriétaire. On peut préparer une étude que vous lui transmettez, et le propriétaire bailleur peut lui aussi toucher des aides.</p></details>
+      <details><summary>Les panneaux solaires sont-ils rentables chez moi ?<i aria-hidden="true"></i></summary><p class="ans">Ça dépend de l'orientation du toit, de l'ombre et de votre consommation. L'étude gratuite vous donne une estimation honnête. Si ce n'est pas rentable, on vous le dit.</p></details>
+      <details><summary>Pour une copropriété, comment ça se passe ?<i aria-hidden="true"></i></summary><p class="ans">On étudie le bâtiment avec le syndic, on prépare les éléments pour le vote en assemblée générale et on recherche les aides collectives. Ensuite on coordonne le chantier.</p></details>
+      <details><summary>Comment savoir si une entreprise est sérieuse ?<i aria-hidden="true"></i></summary><p class="ans">Vérifiez sa qualification RGE sur l'annuaire officiel France Rénov', demandez un devis détaillé et ne signez jamais sous pression. Une entreprise sérieuse vous laisse le temps de réfléchir.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <div class="final-box reveal">
+      <svg class="bolt" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16h13l9 22 4-9h-6l9-17h11L37 50h-9z" fill="#f6b40e"/></svg>
+      <div><h2>Et si votre prochain hiver coûtait moins cher ?</h2><p>Faites le test d'éligibilité. C'est gratuit, ça prend 2 minutes, et vous n'êtes engagé à rien.</p></div>
+      <div class="acts">
+        <a class="btn" href="#eligibilite">Je teste mon éligibilité <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#faq">Lire les questions</a>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1c2f52"/><path d="M12 16h13l9 22 4-9h-6l9-17h11L37 50h-9z" fill="#f6b40e"/></svg><span><b>Ver<span>i</span>dis</b><small>Chaleur et solaire, aides comprises</small></span></a>
+        <p style="margin-top:16px;max-width:36ch">Installation de pompes à chaleur, de PAC collectives et de panneaux solaires pour les particuliers, les copropriétés et les professionnels.</p>
+      </div>
+      <div><h4>Solutions</h4><ul><li><a href="#solutions">Pompe à chaleur air-eau</a></li><li><a href="#solutions">PAC collective</a></li><li><a href="#solutions">Panneaux solaires</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#eligibilite">Test d'éligibilité</a></li><li><a href="mailto:ecoreno844@gmail.com">ecoreno844@gmail.com</a></li><li>venergie.fr</li></ul></div>
+    </div>
+    <div class="legal">© 2026 Veridis. Images d'illustration. Les aides citées dépendent de conditions fixées par les organismes publics et les fournisseurs d'énergie ; leur montant est confirmé lors de votre étude. Mentions légales et politique de confidentialité à compléter.</div>
+  </div>
+</footer>
+
+<div class="float-cta" id="float"><a class="btn" href="#eligibilite">Tester mon éligibilité</a></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* nav shadow + floating CTA */
+  const nav = document.querySelector('nav.main');
+  const float = document.getElementById('float');
+  const quiz = document.getElementById('eligibilite');
+  let quizVisible = true, lastScrolled = null;
+  new IntersectionObserver(([e]) => { quizVisible = e.isIntersecting; sync(); }, {threshold:.15}).observe(quiz);
+  function sync(){
+    const s = scrollY > 10;
+    if (s !== lastScrolled){ nav.classList.toggle('scrolled', s); lastScrolled = s; }
+    float.classList.toggle('show', !quizVisible && scrollY > 600 && !sent);
+  }
+  addEventListener('scroll', sync, {passive:true});
+
+  /* reveals */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.14, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach((el,i) => {
+    const sib = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+    const n = sib.indexOf(el);
+    if (n > 0 && el.parentElement.classList.contains('aides-grid')) el.style.transitionDelay = (n*90)+'ms';
+    if (el.parentElement.classList.contains('why-list')) el.style.transitionDelay = (n*90)+'ms';
+    io.observe(el);
+  });
+  // retire stagger delays once revealed, so hovers never lag
+  document.addEventListener('transitionend', e => { if (e.target.classList && e.target.classList.contains('in') && e.propertyName === 'transform') e.target.style.transitionDelay = '0s'; });
+
+  /* steps line drawn by scroll */
+  const steps = document.getElementById('steps');
+  const sts = [...steps.querySelectorAll('.st')];
+  let lastDraw = -1, stepsOn = false, raf = null;
+  new IntersectionObserver(([e]) => { stepsOn = e.isIntersecting; if (stepsOn) drawSteps(); }, {}).observe(steps);
+  function drawSteps(){
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = null;
+      const r = steps.getBoundingClientRect();
+      let p = reduce.matches ? 1 : (innerHeight*0.8 - r.top) / (r.height + innerHeight*0.3);
+      p = Math.max(0, Math.min(1, p));
+      const q = Math.round(p*200)/200;
+      if (q === lastDraw) return;
+      lastDraw = q;
+      steps.style.setProperty('--draw', q);
+      sts.forEach((s,i) => s.classList.toggle('lit', q >= i/3 - 0.02));
+    });
+  }
+  addEventListener('scroll', () => { if (stepsOn) drawSteps(); }, {passive:true});
+  reduce.addEventListener('change', () => { lastDraw = -1; drawSteps(); });
+
+  /* pause on hidden tab */
+  document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+
+  /* quiz */
+  const ENDPOINT = 'https://formsubmit.co/ajax/ecoreno844@gmail.com';
+  const stepsQ = [...quiz.querySelectorAll('.step')];
+  const bar = document.getElementById('q-bar'), count = document.getElementById('q-count');
+  const next = document.getElementById('q-next'), back = document.getElementById('q-back');
+  const err = document.getElementById('q-err');
+  let cur = 1, sent = false;
+
+  function show(n){
+    cur = n;
+    stepsQ.forEach(s => s.classList.toggle('on', +s.dataset.step === n));
+    bar.style.setProperty('--p', Math.min(n,4)/4);
+    count.textContent = n <= 4 ? `Étape ${n} sur 4` : 'Terminé';
+    back.hidden = n === 1 || n > 4;
+    next.innerHTML = n === 4 ? 'Recevoir mon étude gratuite' : 'Suivant <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    next.classList.toggle('dark', n !== 4);
+    err.textContent = '';
+  }
+  function val(name){ const el = quiz.elements[name]; return el ? (el.value || '').trim() : ''; }
+  function check(n){
+    if (n === 1 && !val('profil')) return 'Choisissez votre profil.';
+    if (n === 2 && !val('projet')) return 'Choisissez un projet.';
+    if (n === 3){
+      if (!val('batiment')) return 'Indiquez le type de bâtiment.';
+      if (!val('chauffage_actuel')) return 'Indiquez votre chauffage actuel.';
+      if (!/^\d{5}$/.test(val('code_postal'))) return 'Entrez un code postal à 5 chiffres.';
+    }
+    if (n === 4){
+      if (val('nom').length < 2) return 'Indiquez votre nom.';
+      if (val('telephone').replace(/\D/g,'').length < 10) return 'Entrez un numéro de téléphone valide.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) return 'Entrez une adresse e-mail valide.';
+      if (!document.getElementById('f-ok').checked) return 'Cochez la case pour qu\'on puisse vous rappeler.';
+    }
+    return '';
+  }
+  // radio choice moves forward on its own
+  quiz.addEventListener('change', e => {
+    if (e.target.type === 'radio' && (cur === 1 || cur === 2)) setTimeout(() => { if (!check(cur)) show(cur+1); }, 260);
+  });
+  back.addEventListener('click', () => show(cur-1));
+  next.addEventListener('click', async () => {
+    const m = check(cur);
+    if (m){ err.textContent = m; return; }
+    if (cur < 4){ show(cur+1); return; }
+    if (quiz.elements._honey.value) return;
+    next.disabled = true; next.textContent = 'Envoi…';
+    const data = Object.fromEntries(new FormData(quiz));
+    delete data._honey;
+    data._subject = `Nouvelle demande Veridis : ${data.projet} (${data.code_postal})`;
+    data._template = 'table';
+    try {
+      const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
+      if (!r.ok) throw new Error(r.status);
+      sent = true;
+      show(5);
+      document.getElementById('q-nav').hidden = true;
+      document.getElementById('q-reassure').hidden = true;
+      sync();
+    } catch(_) {
+      err.innerHTML = 'L\'envoi n\'a pas marché. Réessayez, ou écrivez-nous à <a href="mailto:ecoreno844@gmail.com">ecoreno844@gmail.com</a>.';
+    } finally {
+      next.disabled = false;
+      if (!sent) next.textContent = 'Recevoir mon étude gratuite';
+    }
+  });
+  quiz.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); next.click(); } });
+  quiz.addEventListener('submit', e => e.preventDefault());
+
+  // "Tester mon éligibilité" links focus the quiz
+  document.querySelectorAll('a[href="#eligibilite"]').forEach(a => a.addEventListener('click', () => setTimeout(() => {
+    const first = quiz.querySelector('.step.on input, .step.on select');
+    first && first.focus({preventScroll:true});
+  }, 500)));
+  show(1);
+})();
+</script>
+</body>
+</html>

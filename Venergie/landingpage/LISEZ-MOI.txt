@@ -1,0 +1,28 @@
+SITE VENERGIE.FR
+===================================
+
+Pages
+- index.html .............. page d'accueil avec le test d'éligibilité
+- pompe-a-chaleur.html .... explications PAC (étapes, PAC contre fioul/gaz)
+- panneaux-solaires.html .. explications solaire (étapes, autofinancement / financement total)
+- destratificateur-deshumidificateur.html ... pros : déstratificateurs et déshumidificateurs
+- mentions-legales.html ... mentions légales et données personnelles (à compléter)
+- merci.html .............. page de confirmation (si le navigateur n'a pas JavaScript)
+
+Le formulaire
+- En ligne (Hostinger) : envoi.php envoie chaque demande à ecoreno844@gmail.com,
+  envoie un e-mail de confirmation au client et garde une copie dans
+  venergie-demandes.csv (un dossier au-dessus du site, donc non public).
+- Chaque demande a un niveau : PRIORITAIRE / Intéressant / À qualifier / Information (locataire).
+- Pour que les e-mails n'arrivent pas en spam : créer l'adresse contact@venergie.fr dans Hostinger.
+
+Tester sur l'ordinateur
+- node serveur-local.mjs   puis ouvrir http://localhost:4321
+- En local, les demandes sont enregistrées dans demandes-test/demandes.jsonl (aucun e-mail envoyé).
+
+À compléter avant la mise en ligne
+- Adresse : retirée du site (à compléter dans les mentions légales). Ni le téléphone ni l’e-mail ne sont affichés, à la demande du client.
+- Mentions légales : forme juridique, SIRET, n° des certificats RGE QualiPAC et QualiPV, assurance décennale
+- Vos vraies photos de chantier (les images actuelles sont des illustrations)
+
+Règles d'aides : présentées selon les conditions 2026 (vérifiées en novembre 2026).

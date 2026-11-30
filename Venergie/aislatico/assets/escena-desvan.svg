@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f5"/><stop offset="1" stop-color="#eef6fb"/></linearGradient>
+<pattern id="fluff" width="60" height="40" patternUnits="userSpaceOnUse"><rect width="60" height="40" fill="#f6c64a"/><circle cx="12" cy="14" r="9" fill="#f9d878"/><circle cx="40" cy="26" r="11" fill="#f9d878"/><circle cx="52" cy="8" r="6" fill="#efb52a"/><circle cx="26" cy="34" r="5" fill="#efb52a"/></pattern></defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<circle cx="980" cy="150" r="70" fill="#fde8a6"/><circle cx="980" cy="150" r="46" fill="#f6b40e"/>
+<path d="M0 760 Q300 700 600 740 T1200 720 V900H0Z" fill="#cfe3c4"/>
+<!-- maison -->
+<rect x="300" y="430" width="600" height="360" fill="#fbf7ef"/>
+<path d="M240 440 600 160 960 440Z" fill="#c75b3a"/>
+<path d="M290 430 600 190 910 430Z" fill="#3a2f2a" opacity=".92"/>
+<!-- isolant -->
+<path d="M300 430H900V384Q880 372 860 384T820 384T780 384T740 384T700 384T660 384T620 384T580 384T540 384T500 384T460 384T420 384T380 384T340 384T300 384Z" fill="url(#fluff)"/>
+<rect x="300" y="430" width="600" height="14" fill="#8a7a6b"/>
+<!-- chevrons -->
+<g stroke="#5b4636" stroke-width="10" stroke-linecap="round"><path d="M600 200V380"/><path d="M450 316V380"/><path d="M750 316V380"/></g>
+<!-- intérieur -->
+<rect x="360" y="490" width="170" height="130" rx="10" fill="#bfe0f5"/><path d="M445 490V620M360 555H530" stroke="#fbf7ef" stroke-width="8"/>
+<rect x="670" y="490" width="170" height="130" rx="10" fill="#bfe0f5"/><path d="M755 490V620M670 555H840" stroke="#fbf7ef" stroke-width="8"/>
+<rect x="555" y="640" width="90" height="150" rx="8" fill="#16181d"/>
+<!-- flèches chaleur retenue -->
+<g fill="none" stroke="#e2573b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M420 700Q440 660 420 620"/><path d="M780 700Q800 660 780 620"/><path d="M408 640 420 618 434 640"/><path d="M768 640 780 618 794 640"/></g>
+</svg>

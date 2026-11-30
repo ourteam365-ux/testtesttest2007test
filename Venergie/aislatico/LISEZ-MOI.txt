@@ -1,0 +1,23 @@
+LANDING PAGE AISLATICO.ES (aislamiento de desván desde 1 €, Espagne)
+====================================================================
+
+Même design que venergie.fr, en espagnol.
+
+Fichiers
+- index.html ......... la landing page + formulaire en 3 étapes
+- envio.php .......... envoie chaque demande à ecoreno844@gmail.com et garde une copie
+                       dans aislatico-solicitudes.csv (un dossier au-dessus du site, non public)
+- gracias.html ....... page de remerciement (navigateur sans JavaScript)
+- aviso-legal.html ... mentions légales + RGPD (à compléter : [razón social], [NIF], [dirección], [e-mail])
+- assets/ ............ logo, favicon et 3 illustrations SVG
+
+Champs demandés : nom, prénom (apellidos), mobile espagnol (6xx/7xx), adresse postale,
+code postal, municipio, référence cadastrale (20 caractères), consentement.
+L'e-mail reçu contient un lien direct vers la fiche du Catastro.
+
+Tester sur l'ordinateur : node servidor-local.mjs   puis http://localhost:4322
+
+Avant la mise en ligne
+- Acheter aislatico.es et créer contacto@aislatico.es dans Hostinger (anti-spam)
+- Compléter aviso-legal.html
+- Optionnel : remplacer les illustrations par de vraies photos

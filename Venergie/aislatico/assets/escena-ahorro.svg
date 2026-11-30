@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+<rect width="1200" height="900" fill="#fbecc0"/>
+<circle cx="250" cy="200" r="220" fill="#f9dc85"/>
+<path d="M0 740Q400 680 800 730T1200 700V900H0Z" fill="#e7cf8f"/>
+<rect x="420" y="420" width="460" height="320" fill="#ffffff"/>
+<path d="M370 430 650 200 930 430Z" fill="#c75b3a"/>
+<rect x="420" y="430" width="460" height="22" fill="#f6b40e"/>
+<rect x="470" y="490" width="120" height="110" rx="8" fill="#bfe0f5"/>
+<rect x="710" y="490" width="120" height="110" rx="8" fill="#bfe0f5"/>
+<rect x="605" y="600" width="90" height="140" rx="8" fill="#16181d"/>
+<!-- pièce 1 € -->
+<circle cx="960" cy="260" r="120" fill="#16181d"/><circle cx="960" cy="260" r="100" fill="#f6b40e"/>
+<text x="960" y="298" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="108" fill="#16181d">1€</text>
+<!-- thermomètre -->
+<rect x="190" y="420" width="54" height="250" rx="27" fill="#ffffff" stroke="#16181d" stroke-width="10"/>
+<rect x="206" y="480" width="22" height="180" rx="11" fill="#e2573b"/>
+<circle cx="217" cy="680" r="44" fill="#e2573b" stroke="#16181d" stroke-width="10"/>
+</svg>
